@@ -1,6 +1,7 @@
 import { useState, type FormEvent } from 'react'
 import { useNavigate } from 'react-router'
 import { useAuth } from '../App'
+import { Alert, Badge, Button, Text } from '../components/ui'
 import { mockApi, type ApiError } from '../mocks/api'
 
 export default function LoginPage() {
@@ -31,9 +32,9 @@ export default function LoginPage() {
     <div className="login">
       <div className="login__card card">
         <h1 className="login__title">Emploi du temps</h1>
-        <p className="muted">Le planning d'une promotion</p>
+        <Text as="p" tone="muted">Le planning d'une promotion</Text>
 
-        {error && <div className="alert alert--error">{error}</div>}
+        {error && <Alert tone="error">{error}</Alert>}
 
         <form className="stack" onSubmit={onSubmit}>
           <label className="field">
@@ -44,9 +45,9 @@ export default function LoginPage() {
             <span>Mot de passe</span>
             <input type="password" value={password} onChange={(e) => setPassword(e.target.value)} required />
           </label>
-          <button className="btn btn--primary" type="submit" disabled={loading}>
+          <Button variant="primary" type="submit" disabled={loading}>
             {loading ? 'Connexion…' : 'Se connecter'}
-          </button>
+          </Button>
         </form>
 
         <div className="login__demo">
@@ -65,30 +66,30 @@ export default function LoginPage() {
                 <tr key={a.email}>
                   <td>
                     {a.displayName}
-                    {a.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
-                    {a.note && <div className="muted small">{a.note}</div>}
+                    {a.role === 'ADMIN' && <Badge tone="accent">admin</Badge>}
+                    {a.note && <Text as="div" tone="muted" size="small">{a.note}</Text>}
                   </td>
                   <td>{a.email}</td>
                   <td>
                     <code>{a.password}</code>
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className="btn btn--ghost btn--small"
+                    <Button
+                      variant="ghost"
+                      size="small"
                       onClick={() => {
                         setEmail(a.email)
                         setPassword(a.password)
                       }}
                     >
                       Utiliser
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-          <p className="muted small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</p>
+          <Text as="p" tone="muted" size="small">Données en mémoire : elles sont réinitialisées à chaque rechargement de la page.</Text>
         </div>
       </div>
     </div>

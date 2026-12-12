@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert, Button, Loader, Text } from '../components/ui'
 import { isoWeekOf, mockApi, mondayOf, shiftWeek, type ApiError, type CourseDto } from '../mocks/api'
 
 const FIRST_HOUR = 8
@@ -32,7 +33,7 @@ export function WeekGrid({ week, courses, onSelect, label }: { week: string; cou
                 return (
                   <button key={c.id} role="row" type="button" className={`course course--top-${top} course--span-${span}${c.past ? ' course--past' : ''}`} onClick={() => onSelect?.(c)} aria-label={text} title={text}>
                     <strong>{c.subjectName}</strong>
-                    <span className="small">{label(c)}</span>
+                    <Text size="small">{label(c)}</Text>
                   </button>
                 )
               })}
@@ -47,10 +48,10 @@ export function WeekGrid({ week, courses, onSelect, label }: { week: string; cou
 export function WeekNav({ week, setWeek }: { week: string; setWeek: (w: string) => void }) {
   return (
     <div className="row">
-      <button className="btn btn--small" onClick={() => setWeek(shiftWeek(week, -1))} aria-label="Semaine précédente">←</button>
+      <Button size="small" onClick={() => setWeek(shiftWeek(week, -1))} aria-label="Semaine précédente">←</Button>
       <strong>{week} · {mondayOf(week).toLocaleDateString('fr-FR')}</strong>
-      <button className="btn btn--small" onClick={() => setWeek(shiftWeek(week, 1))} aria-label="Semaine suivante">→</button>
-      <button className="btn btn--ghost btn--small" onClick={() => setWeek(isoWeekOf(new Date()))}>Aujourd'hui</button>
+      <Button size="small" onClick={() => setWeek(shiftWeek(week, 1))} aria-label="Semaine suivante">→</Button>
+      <Button variant="ghost" size="small" onClick={() => setWeek(isoWeekOf(new Date()))}>Aujourd'hui</Button>
     </div>
   )
 }
@@ -77,10 +78,10 @@ export default function MyWeekPage() {
         <h1>Ma semaine</h1>
         <WeekNav week={week} setWeek={setWeek} />
       </div>
-      {error && <div className="alert alert--error">{error}</div>}
-      {!list ? <div className="loading">Chargement…</div> : (
+      {error && <Alert tone="error">{error}</Alert>}
+      {!list ? <Loader /> : (
         <>
-          {list.length === 0 && <p className="muted">Aucun cours cette semaine.</p>}
+          {list.length === 0 && <Text as="p" tone="muted">Aucun cours cette semaine.</Text>}
           <WeekGrid week={week} courses={list} label={(c) => (teacher ? `${c.groupName} · ${c.roomName}` : `${c.teacherName} · ${c.roomName}`)} />
         </>
       )}

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { Alert, Button } from '../components/ui'
 import { isoWeekOf, mockApi, mondayOf, type ApiError, type CheckDto, type CourseDto, type GroupDto, type RoomDto, type SubjectDto, type UserSummary } from '../mocks/api'
 import { WeekGrid, WeekNav } from './MyWeekPage'
 
@@ -95,7 +96,7 @@ export default function BuildPage() {
           <WeekNav week={week} setWeek={setWeek} />
         </div>
       </div>
-      {message && <div className="alert alert--success">{message}</div>}
+      {message && <Alert tone="success">{message}</Alert>}
       <div className="build-layout">
         <WeekGrid week={week} courses={list} onSelect={select} label={(c) => `${c.teacherName} · ${c.roomName}`} />
         <aside className="card stack">
@@ -106,16 +107,16 @@ export default function BuildPage() {
           <label className="field"><span>Début</span><input type="datetime-local" step={900} value={form.start} onChange={(e) => setForm({ ...form, start: e.target.value })} /></label>
           <label className="field"><span>Fin</span><input type="datetime-local" step={900} value={form.end} onChange={(e) => setForm({ ...form, end: e.target.value })} /></label>
           <div aria-live="polite">
-            {formError && <div className="alert alert--error">{formError}</div>}
-            {check && (check.ok ? <div className="alert alert--success">✓ Aucun conflit</div> : (
+            {formError && <Alert tone="error">{formError}</Alert>}
+            {check && (check.ok ? <Alert tone="success">✓ Aucun conflit</Alert> : (
               <ul className="conflicts">{check.conflicts.map((c) => <li key={c.code}><strong>{c.code}</strong> — {c.message}</li>)}</ul>
             ))}
           </div>
-          <button className="btn btn--primary" disabled={!check?.ok} onClick={save}>{editing ? 'Déplacer' : 'Placer'}</button>
+          <Button variant="primary" disabled={!check?.ok} onClick={save}>{editing ? 'Déplacer' : 'Placer'}</Button>
           {editing && (
             <div className="row">
-              <button className="btn btn--danger btn--small" onClick={remove}>Supprimer</button>
-              <button className="btn btn--ghost btn--small" onClick={() => setEditing(null)}>Annuler</button>
+              <Button variant="danger" size="small" onClick={remove}>Supprimer</Button>
+              <Button variant="ghost" size="small" onClick={() => setEditing(null)}>Annuler</Button>
             </div>
           )}
         </aside>

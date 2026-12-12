@@ -1,5 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
+import { Badge, Button } from './components/ui'
 import { mockApi, type UserDto } from './mocks/api'
 import BuildPage from './pages/BuildPage'
 import HoursPage from './pages/HoursPage'
@@ -55,8 +56,8 @@ function Layout({ children }: { children: ReactNode }) {
         </nav>
         <div className="app-header__user">
           <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <span className="badge badge--accent">admin</span>}
-          <button className="btn btn--ghost btn--small" onClick={logout}>Déconnexion</button>
+          {user.role === 'ADMIN' && <Badge tone="accent">admin</Badge>}
+          <Button variant="ghost" size="small" onClick={logout}>Déconnexion</Button>
         </div>
       </header>
       <main className="app-main">{children}</main>

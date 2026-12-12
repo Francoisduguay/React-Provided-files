@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert, Loader, Text } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type HoursDto } from '../mocks/api'
 
 export default function HoursPage() {
@@ -21,13 +22,13 @@ export default function HoursPage() {
         <h1>Volumes horaires</h1>
         <select value={groupId} onChange={(e) => setGroupId(e.target.value)} aria-label="Groupe">{groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>
       </div>
-      {error && <div className="alert alert--error">{error}</div>}
-      {!list ? <div className="loading">Chargement…</div> : list.map((h) => (
+      {error && <Alert tone="error">{error}</Alert>}
+      {!list ? <Loader /> : list.map((h) => (
         <div key={h.subjectId} className="card stack stack--small">
           <div className="row row--between"><strong>{h.subjectName}</strong><span>{h.scheduledHours} h planifiées / {h.plannedHours} h prévues</span></div>
           <label className="small">Réalisé : {h.doneHours} h <progress className="hours-bar" value={h.doneHours} max={h.plannedHours} /></label>
           <label className="small">Planifié : <progress className="hours-bar hours-bar--planned" value={h.scheduledHours} max={h.plannedHours} /></label>
-          {h.scheduledHours < h.plannedHours && <span className="small muted">Reste {h.plannedHours - h.scheduledHours} h à placer.</span>}
+          {h.scheduledHours < h.plannedHours && <Text tone="muted" size="small">Reste {h.plannedHours - h.scheduledHours} h à placer.</Text>}
         </div>
       ))}
     </div>

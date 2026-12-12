@@ -1,0 +1,9 @@
+@use '../../../styles/tokens' as *;
+
+.text--muted {
+  color: $text-muted;
+}
+
+.text--small {
+  font-size: 0.85rem;
+}

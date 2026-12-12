@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Alert } from '../components/ui'
 import { isoWeekOf, mockApi, type ApiError, type CourseDto, type GroupDto, type RoomDto, type UserSummary } from '../mocks/api'
 import { WeekGrid, WeekNav } from './MyWeekPage'
 
@@ -46,7 +47,7 @@ export default function ViewPage() {
         </select>
         <select value={target} onChange={(e) => setTarget(e.target.value)} aria-label="Sélection">{options.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
       </div>
-      {error && <div className="alert alert--error">{error}</div>}
+      {error && <Alert tone="error">{error}</Alert>}
       <WeekGrid week={week} courses={list} label={(c) => kind === 'groupId' ? `${c.teacherName} · ${c.roomName}` : kind === 'roomId' ? `${c.groupName} · ${c.teacherName}` : `${c.groupName} · ${c.roomName}`} />
     </div>
   )
