@@ -1,0 +1,39 @@
+@use '../../../styles/tokens' as *;
+@use 'grid' as *;
+
+.course {
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  overflow: hidden;
+  padding: 2px $space-1;
+  border: none;
+  border-left: 4px solid $accent;
+  border-radius: $radius-small;
+  background: rgba($accent, 0.14);
+  color: $text;
+  text-align: left;
+  font-size: 0.8rem;
+  cursor: pointer;
+
+  &--past {
+    opacity: 0.55;
+  }
+}
+
+// début : un cran par quart d'heure depuis 8 h
+@for $i from 0 to $quarters {
+  .course--top-#{$i} {
+    top: $slot * $i;
+  }
+}
+
+// durée : de 1 à 16 quarts d'heure (4 h)
+@for $i from 1 through $max-span {
+  .course--span-#{$i} {
+    height: $slot * $i - 2px;
+  }
+}

@@ -1,0 +1,43 @@
+@use '../../../styles/tokens' as *;
+@use 'grid' as *;
+
+.week-grid {
+  display: grid;
+  grid-template-columns: 48px repeat(6, minmax(110px, 1fr));
+  gap: 4px;
+  overflow-x: auto;
+
+  &__hours {
+    position: relative;
+    margin-top: 28px;
+    height: $slot * $quarters;
+  }
+
+  &__hour {
+    position: absolute;
+    font-size: 0.75rem;
+    color: $text-muted;
+  }
+
+  &__title {
+    height: 24px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: capitalize;
+    text-align: center;
+  }
+
+  &__body {
+    position: relative;
+    height: $slot * $quarters;
+    background: repeating-linear-gradient(to bottom, $bg 0, $bg ($slot * 4 - 1), $border ($slot * 4 - 1), $border ($slot * 4));
+    border-radius: $radius-small;
+  }
+}
+
+// une étiquette par heure, positionnée sans style inline
+@for $i from 0 to $hours {
+  .week-grid__hour--#{$i} {
+    top: $slot * 4 * $i;
+  }
+}

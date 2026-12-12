@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Page, PageHeader } from '../components/layout'
-import { Alert, Card, Loader, ProgressBar, Row, Select, Stack, Text } from '../components/ui'
+import { HoursCard } from '../components/timetable'
+import { Alert, Loader, Select } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type HoursDto } from '../mocks/api'
 
 export default function HoursPage() {
@@ -23,16 +24,7 @@ export default function HoursPage() {
         <Select value={groupId} onChange={setGroupId} options={groups.map((g) => ({ value: g.id, label: g.name }))} aria-label="Groupe" />
       </PageHeader>
       {error && <Alert tone="error">{error}</Alert>}
-      {!list ? <Loader /> : list.map((h) => (
-        <Card key={h.subjectId}>
-          <Stack gap="small">
-            <Row justify="between"><strong>{h.subjectName}</strong><span>{h.scheduledHours} h planifiées / {h.plannedHours} h prévues</span></Row>
-            <ProgressBar label={`Réalisé : ${h.doneHours} h`} value={h.doneHours} max={h.plannedHours} />
-            <ProgressBar label="Planifié :" tone="accent" value={h.scheduledHours} max={h.plannedHours} />
-            {h.scheduledHours < h.plannedHours && <Text tone="muted" size="small">Reste {h.plannedHours - h.scheduledHours} h à placer.</Text>}
-          </Stack>
-        </Card>
-      ))}
+      {!list ? <Loader /> : list.map((h) => <HoursCard key={h.subjectId} hours={h} />)}
     </Page>
   )
 }

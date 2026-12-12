@@ -1,13 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import { Page, PageHeader, SplitLayout } from '../components/layout'
+import { ConflictList, WeekGrid, WeekNav } from '../components/timetable'
 import { Alert, Button, Card, Field, Row, Select, Stack } from '../components/ui'
-import { isoWeekOf, mockApi, mondayOf, type ApiError, type CheckDto, type CourseDto, type GroupDto, type RoomDto, type SubjectDto, type UserSummary } from '../mocks/api'
-import { WeekGrid, WeekNav } from './MyWeekPage'
-
-const local = (iso: string) => {
-  const d = new Date(iso)
-  return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().slice(0, 16)
-}
+import { mockApi, type ApiError, type CheckDto, type CourseDto, type GroupDto, type RoomDto, type SubjectDto, type UserSummary } from '../mocks/api'
+import { isoWeekOf, mondayOf, toLocalInput } from '../utils/dates'
 
 export default function BuildPage() {
   const [week, setWeek] = useState(isoWeekOf(new Date(Date.now() + 7 * 86_400_000)))
@@ -39,7 +35,7 @@ export default function BuildPage() {
 
   useEffect(() => {
     const d = new Date(mondayOf(week).getTime() + 9 * 3_600_000)
-    setForm((f) => (f.start ? f : { ...f, start: local(d.toISOString()), end: local(new Date(d.getTime() + 2 * 3_600_000).toISOString()) }))
+    setForm((f) => (f.start ? f : { ...f, start: toLocalInput(d.toISOString()), end: toLocalInput(new Date(d.getTime() + 2 * 3_600_000).toISOString()) }))
   }, [week])
 
   // vérification en direct (debounce 300 ms, réponses obsolètes ignorées)
@@ -85,7 +81,7 @@ export default function BuildPage() {
 
   function select(c: CourseDto) {
     setEditing(c.id)
-    setForm({ subjectId: c.subjectId, teacherId: c.teacherId, roomId: c.roomId, start: local(c.start), end: local(c.end) })
+    setForm({ subjectId: c.subjectId, teacherId: c.teacherId, roomId: c.roomId, start: toLocalInput(c.start), end: toLocalInput(c.end) })
   }
 
   return (
@@ -93,7 +89,7 @@ export default function BuildPage() {
       <PageHeader title="Construction">
         <Row>
           <Select value={groupId} onChange={setGroupId} options={groups.map((g) => ({ value: g.id, label: `${g.name} (${g.size})` }))} aria-label="Groupe" />
-          <WeekNav week={week} setWeek={setWeek} />
+          <WeekNav week={week} onChange={setWeek} />
         </Row>
       </PageHeader>
       {message && <Alert tone="success">{message}</Alert>}
@@ -110,7 +106,7 @@ export default function BuildPage() {
               <div aria-live="polite">
                 {formError && <Alert tone="error">{formError}</Alert>}
                 {check && (check.ok ? <Alert tone="success">✓ Aucun conflit</Alert> : (
-                  <ul className="conflicts">{check.conflicts.map((c) => <li key={c.code}><strong>{c.code}</strong> — {c.message}</li>)}</ul>
+                  <ConflictList conflicts={check.conflicts} />
                 ))}
               </div>
               <Button variant="primary" disabled={!check?.ok} onClick={save}>{editing ? 'Déplacer' : 'Placer'}</Button>

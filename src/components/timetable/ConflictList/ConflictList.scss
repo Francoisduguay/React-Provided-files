@@ -1,0 +1,8 @@
+@use '../../../styles/tokens' as *;
+
+.conflict-list {
+  margin: 0;
+  padding-left: $space-3;
+  color: $danger;
+  font-size: 0.85rem;
+}
