@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Select } from '../components/ui'
+import { Page, PageHeader } from '../components/layout'
+import { Alert, Row, Select } from '../components/ui'
 import { isoWeekOf, mockApi, type ApiError, type CourseDto, type GroupDto, type RoomDto, type UserSummary } from '../mocks/api'
 import { WeekGrid, WeekNav } from './MyWeekPage'
 
@@ -40,17 +41,16 @@ export default function ViewPage() {
   }
 
   return (
-    <div className="stack">
-      <div className="page-header">
-        <h1>Consulter</h1>
+    <Page>
+      <PageHeader title="Consulter">
         <WeekNav week={week} setWeek={setWeek} />
-      </div>
-      <div className="row">
+      </PageHeader>
+      <Row>
         <Select value={kind} onChange={(v) => changeKind(v as Kind)} options={KINDS} aria-label="Vue" />
         <Select value={target} onChange={setTarget} options={options} aria-label="Sélection" />
-      </div>
+      </Row>
       {error && <Alert tone="error">{error}</Alert>}
       <WeekGrid week={week} courses={list} label={(c) => kind === 'groupId' ? `${c.teacherName} · ${c.roomName}` : kind === 'roomId' ? `${c.groupName} · ${c.teacherName}` : `${c.groupName} · ${c.roomName}`} />
-    </div>
+    </Page>
   )
 }

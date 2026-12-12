@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Button, Loader, Text } from '../components/ui'
+import { Page, PageHeader } from '../components/layout'
+import { Alert, Button, Loader, Row, Text } from '../components/ui'
 import { isoWeekOf, mockApi, mondayOf, shiftWeek, type ApiError, type CourseDto } from '../mocks/api'
 
 const FIRST_HOUR = 8
@@ -47,12 +48,12 @@ export function WeekGrid({ week, courses, onSelect, label }: { week: string; cou
 
 export function WeekNav({ week, setWeek }: { week: string; setWeek: (w: string) => void }) {
   return (
-    <div className="row">
+    <Row>
       <Button size="small" onClick={() => setWeek(shiftWeek(week, -1))} aria-label="Semaine précédente">←</Button>
       <strong>{week} · {mondayOf(week).toLocaleDateString('fr-FR')}</strong>
       <Button size="small" onClick={() => setWeek(shiftWeek(week, 1))} aria-label="Semaine suivante">→</Button>
       <Button variant="ghost" size="small" onClick={() => setWeek(isoWeekOf(new Date()))}>Aujourd'hui</Button>
-    </div>
+    </Row>
   )
 }
 
@@ -73,11 +74,10 @@ export default function MyWeekPage() {
   }, [week])
 
   return (
-    <div className="stack">
-      <div className="page-header">
-        <h1>Ma semaine</h1>
+    <Page>
+      <PageHeader title="Ma semaine">
         <WeekNav week={week} setWeek={setWeek} />
-      </div>
+      </PageHeader>
       {error && <Alert tone="error">{error}</Alert>}
       {!list ? <Loader /> : (
         <>
@@ -85,6 +85,6 @@ export default function MyWeekPage() {
           <WeekGrid week={week} courses={list} label={(c) => (teacher ? `${c.groupName} · ${c.roomName}` : `${c.teacherName} · ${c.roomName}`)} />
         </>
       )}
-    </div>
+    </Page>
   )
 }

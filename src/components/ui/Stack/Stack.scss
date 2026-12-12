@@ -1,0 +1,9 @@
+@use '../../../styles/tokens' as *;
+
+.stack {
+  @include stack;
+
+  &--small {
+    gap: $space-2;
+  }
+}

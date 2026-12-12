@@ -1,0 +1,10 @@
+@use '../../../styles/tokens' as *;
+
+.page {
+  @include stack;
+
+  &--narrow {
+    max-width: 720px;
+    margin: 0 auto;
+  }
+}

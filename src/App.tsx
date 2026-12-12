@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type ReactNode } from 'react'
-import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router'
-import { Badge, Button } from './components/ui'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router'
+import { AppLayout, type NavItem } from './components/layout'
 import { mockApi, type UserDto } from './mocks/api'
 import BuildPage from './pages/BuildPage'
 import HoursPage from './pages/HoursPage'
@@ -40,28 +40,25 @@ function RequireAuth({ children, admin = false }: { children: ReactNode; admin?:
   return <>{children}</>
 }
 
+const NAV: NavItem[] = [
+  { to: '/', label: 'Ma semaine', end: true },
+  { to: '/view', label: 'Consulter' },
+  { to: '/hours', label: 'Volumes horaires' },
+]
+
+const ADMIN_NAV: NavItem[] = [
+  { to: '/build', label: 'Construction' },
+  { to: '/admin', label: 'Référentiel' },
+]
+
 function Layout({ children }: { children: ReactNode }) {
   const { user, logout } = useAuth()
   if (!user) return <>{children}</>
+  const isAdmin = user.role === 'ADMIN'
   return (
-    <div className="app">
-      <header className="app-header">
-        <div className="app-header__brand">Emploi du temps</div>
-        <nav className="app-header__nav">
-          <NavLink to="/" end>Ma semaine</NavLink>
-          <NavLink to="/view">Consulter</NavLink>
-          <NavLink to="/hours">Volumes horaires</NavLink>
-          {user.role === 'ADMIN' && <NavLink to="/build">Construction</NavLink>}
-          {user.role === 'ADMIN' && <NavLink to="/admin">Référentiel</NavLink>}
-        </nav>
-        <div className="app-header__user">
-          <span className="app-header__name">{user.displayName}</span>
-          {user.role === 'ADMIN' && <Badge tone="accent">admin</Badge>}
-          <Button variant="ghost" size="small" onClick={logout}>Déconnexion</Button>
-        </div>
-      </header>
-      <main className="app-main">{children}</main>
-    </div>
+    <AppLayout brand="Emploi du temps" nav={isAdmin ? [...NAV, ...ADMIN_NAV] : NAV} userName={user.displayName} isAdmin={isAdmin} onLogout={logout}>
+      {children}
+    </AppLayout>
   )
 }
 

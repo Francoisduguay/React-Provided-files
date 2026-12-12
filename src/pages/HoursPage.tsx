@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
-import { Alert, Loader, Select, Text } from '../components/ui'
+import { Page, PageHeader } from '../components/layout'
+import { Alert, Card, Loader, Row, Select, Stack, Text } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type HoursDto } from '../mocks/api'
 
 export default function HoursPage() {
@@ -17,20 +18,21 @@ export default function HoursPage() {
   }, [groupId])
 
   return (
-    <div className="narrow-page stack">
-      <div className="page-header">
-        <h1>Volumes horaires</h1>
+    <Page narrow>
+      <PageHeader title="Volumes horaires">
         <Select value={groupId} onChange={setGroupId} options={groups.map((g) => ({ value: g.id, label: g.name }))} aria-label="Groupe" />
-      </div>
+      </PageHeader>
       {error && <Alert tone="error">{error}</Alert>}
       {!list ? <Loader /> : list.map((h) => (
-        <div key={h.subjectId} className="card stack stack--small">
-          <div className="row row--between"><strong>{h.subjectName}</strong><span>{h.scheduledHours} h planifiées / {h.plannedHours} h prévues</span></div>
-          <label className="small">Réalisé : {h.doneHours} h <progress className="hours-bar" value={h.doneHours} max={h.plannedHours} /></label>
-          <label className="small">Planifié : <progress className="hours-bar hours-bar--planned" value={h.scheduledHours} max={h.plannedHours} /></label>
-          {h.scheduledHours < h.plannedHours && <Text tone="muted" size="small">Reste {h.plannedHours - h.scheduledHours} h à placer.</Text>}
-        </div>
+        <Card key={h.subjectId}>
+          <Stack gap="small">
+            <Row justify="between"><strong>{h.subjectName}</strong><span>{h.scheduledHours} h planifiées / {h.plannedHours} h prévues</span></Row>
+            <label className="small">Réalisé : {h.doneHours} h <progress className="hours-bar" value={h.doneHours} max={h.plannedHours} /></label>
+            <label className="small">Planifié : <progress className="hours-bar hours-bar--planned" value={h.scheduledHours} max={h.plannedHours} /></label>
+            {h.scheduledHours < h.plannedHours && <Text tone="muted" size="small">Reste {h.plannedHours - h.scheduledHours} h à placer.</Text>}
+          </Stack>
+        </Card>
       ))}
-    </div>
+    </Page>
   )
 }
