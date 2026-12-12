@@ -1,52 +1,11 @@
 // ==========================================================================
-// Emploi du temps — feuille de style unique, écrite à la main
-// Ordre : variables, reset, mise en page, éléments communs, puis une section par page.
+// Emploi du temps — styles globaux : reset et éléments HTML de base.
+// Les variables (couleurs, espacements…) sont dans _tokens.scss ; les styles
+// propres à un composant sont dans le fichier .scss de ce composant.
 // ==========================================================================
 
 @use 'sass:color';
-
-// ---------- Variables ----------
-
-$accent: #0369a1;
-$accent-dark: color.adjust($accent, $lightness: -8%);
-$accent-soft: color.mix($accent, #ffffff, 12%);
-
-$text: #172033;
-$text-muted: #5d667a;
-$bg: #f6f7fb;
-$surface: #ffffff;
-$border: #e3e6ee;
-
-$success: #15803d;
-$success-soft: #e7f6ec;
-$warning: #a16207;
-$warning-soft: #fdf6e3;
-$danger: #b91c1c;
-$danger-soft: #fdecec;
-$info: #1d4ed8;
-$info-soft: #e8efff;
-
-$font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-$mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-
-$space-1: 0.25rem;
-$space-2: 0.5rem;
-$space-3: 0.75rem;
-$space-4: 1rem;
-$space-5: 1.5rem;
-$space-6: 2rem;
-
-$radius: 10px;
-$radius-small: 6px;
-$shadow: 0 1px 2px rgba(23, 32, 51, 0.06), 0 4px 16px rgba(23, 32, 51, 0.06);
-
-$breakpoint: 720px;
-
-@mixin narrow {
-  @media (max-width: $breakpoint) {
-    @content;
-  }
-}
+@use 'tokens' as *;
 
 // ---------- Reset ----------
 
@@ -214,44 +173,12 @@ ul {
   &--between {
     justify-content: space-between;
   }
-
-  &--end {
-    justify-content: flex-end;
-  }
 }
 
 .grid {
   display: grid;
   gap: $space-4;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-
-  &--2 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-
-    @include narrow {
-      grid-template-columns: 1fr;
-    }
-  }
-}
-
-.toolbar {
-  display: flex;
-  gap: $space-3;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  margin-bottom: $space-5;
-
-  .field {
-    min-width: 160px;
-  }
-}
-
-.section {
-  margin-top: $space-6;
-
-  > h2 {
-    margin-bottom: $space-3;
-  }
 }
 
 // ---------- Éléments communs ----------
@@ -262,28 +189,6 @@ ul {
   border-radius: $radius;
   box-shadow: $shadow;
   padding: $space-5;
-
-  &--link {
-    text-decoration: none;
-    color: inherit;
-    display: block;
-    transition: border-color 0.15s, transform 0.15s;
-
-    &:hover {
-      border-color: $accent;
-      transform: translateY(-1px);
-    }
-  }
-
-  &__title {
-    font-weight: 600;
-    margin-bottom: $space-2;
-  }
-
-  &__meta {
-    color: $text-muted;
-    font-size: 0.875rem;
-  }
 }
 
 .btn {
@@ -379,30 +284,6 @@ ul {
   &__hint {
     color: $text-muted;
     font-size: 0.8rem;
-  }
-
-  &--inline {
-    flex-direction: row;
-    align-items: center;
-    gap: $space-2;
-
-    input {
-      width: auto;
-    }
-  }
-}
-
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: $space-4;
-
-  .full {
-    grid-column: 1 / -1;
-  }
-
-  @include narrow {
-    grid-template-columns: 1fr;
   }
 }
 
@@ -542,73 +423,7 @@ ul {
   }
 }
 
-.empty {
-  text-align: center;
-  padding: $space-6 $space-4;
-  color: $text-muted;
-  background: $surface;
-  border: 1px dashed $border;
-  border-radius: $radius;
-}
-
 // barre de progression native : la largeur vient des attributs value / max (pas de style inline)
-progress.progress {
-  appearance: none;
-  -webkit-appearance: none;
-  display: block;
-  width: 100%;
-  height: 8px;
-  border: none;
-  border-radius: 999px;
-  background: $bg;
-  color: $accent;
-  overflow: hidden;
-
-  &::-webkit-progress-bar {
-    background: $bg;
-    border-radius: 999px;
-  }
-
-  &::-webkit-progress-value {
-    background: $accent;
-    border-radius: 999px;
-    transition: width 0.3s;
-  }
-
-  &::-moz-progress-bar {
-    background: $accent;
-    border-radius: 999px;
-  }
-
-  &--success {
-    color: $success;
-
-    &::-webkit-progress-value {
-      background: $success;
-    }
-
-    &::-moz-progress-bar {
-      background: $success;
-    }
-  }
-
-  &--danger {
-    color: $danger;
-
-    &::-webkit-progress-value {
-      background: $danger;
-    }
-
-    &::-moz-progress-bar {
-      background: $danger;
-    }
-  }
-
-  &--thick {
-    height: 14px;
-  }
-}
-
 .pagination {
   display: flex;
   align-items: center;
@@ -625,37 +440,6 @@ progress.progress {
 
 .small {
   font-size: 0.85rem;
-}
-
-.strong {
-  font-weight: 600;
-}
-
-.nowrap {
-  white-space: nowrap;
-}
-
-.danger-text {
-  color: $danger;
-}
-
-.success-text {
-  color: $success;
-}
-
-dl.details {
-  display: grid;
-  grid-template-columns: max-content 1fr;
-  gap: $space-2 $space-5;
-  margin: 0;
-
-  dt {
-    color: $text-muted;
-  }
-
-  dd {
-    margin: 0;
-  }
 }
 
 // ---------- Page : Connexion ----------
@@ -702,55 +486,7 @@ dl.details {
   margin: 0 auto;
 }
 
-.back-link {
-  display: inline-block;
-  margin-bottom: $space-4;
-  text-decoration: none;
-  color: $text-muted;
-
-  &:hover {
-    color: $accent;
-  }
-}
-
-
-.num {
-  text-align: right;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.kpis {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
-  gap: $space-4;
-  margin-bottom: $space-5;
-}
-
-.kpi {
-  background: $surface;
-  border: 1px solid $border;
-  border-radius: $radius;
-  box-shadow: $shadow;
-  padding: $space-4;
-
-  &__value {
-    font-size: 1.6rem;
-    font-weight: 700;
-    color: $accent-dark;
-  }
-
-  &__label {
-    color: $text-muted;
-    font-size: 0.85rem;
-  }
-}
-
 // ---------- Commun ----------
-
-.row--wrap {
-  flex-wrap: wrap;
-}
 
 .grid--3 {
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -760,10 +496,6 @@ dl.details {
   list-style: none;
   padding: 0;
   margin: 0;
-}
-
-.small-input {
-  width: 80px;
 }
 
 // ---------- Grille de la semaine (12 px par quart d'heure, 8 h → 20 h) ----------
