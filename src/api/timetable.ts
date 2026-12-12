@@ -50,6 +50,10 @@ export const timetableApi = {
 
   /** Rôles propres à l'application (TEACHER). ADMIN. */
   roles: () => http.get<RoleDto[]>(`${BASE}/admin/roles`),
+  /** Donne le rôle TEACHER (idempotent). ADMIN. */
+  grantTeacher: (userId: string) => http.put<RoleDto>(`${BASE}/admin/roles/${id(userId)}`, { role: TEACHER }),
+  /** Retire le rôle TEACHER. ADMIN. */
+  revokeTeacher: (userId: string) => http.delete(`${BASE}/admin/roles/${id(userId)}`, { role: TEACHER }),
 
   /**
    * Utilisateurs actifs. /people ne dit pas qui enseigne : seul un ADMIN peut lire les rôles

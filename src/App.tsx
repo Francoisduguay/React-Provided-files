@@ -8,6 +8,7 @@ import HoursPage from './pages/HoursPage'
 import LoginPage from './pages/LoginPage'
 import MyWeekPage from './pages/MyWeekPage'
 import ReferencePage from './pages/ReferencePage'
+import UsersPage from './pages/UsersPage'
 import ViewPage from './pages/ViewPage'
 
 const NAV: NavItem[] = [
@@ -19,6 +20,7 @@ const NAV: NavItem[] = [
 const ADMIN_NAV: NavItem[] = [
   { to: '/build', label: 'Construction' },
   { to: '/admin', label: 'Référentiel' },
+  { to: '/users', label: 'Utilisateurs' },
 ]
 
 function Layout({ children }: { children: ReactNode }) {
@@ -43,6 +45,7 @@ function AppRoutes() {
         <Route path="/hours" element={<RequireAuth><HoursPage /></RequireAuth>} />
         <Route path="/build" element={<RequireAuth admin><BuildPage /></RequireAuth>} />
         <Route path="/admin" element={<RequireAuth admin><ReferencePage /></RequireAuth>} />
+        <Route path="/users" element={<RequireAuth admin><UsersPage /></RequireAuth>} />
         <Route path="*" element={<Navigate to={user ? '/' : '/login'} replace />} />
       </Routes>
     </Layout>

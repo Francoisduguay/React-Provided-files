@@ -14,16 +14,8 @@
   input,
   select,
   textarea {
-    padding: $space-2 $space-3;
-    border: 1px solid $border;
-    border-radius: $radius-small;
-    background: $surface;
+    @include control;
     width: 100%;
-
-    &:focus {
-      outline: 2px solid $accent-soft;
-      border-color: $accent;
-    }
   }
 
   textarea {
