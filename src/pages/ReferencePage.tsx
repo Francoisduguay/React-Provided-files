@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Page } from '../components/layout'
-import { Alert, Button, Card, Checkbox, Field, Grid, Row, Select, Stack, Text } from '../components/ui'
+import { Alert, Button, Card, Checkbox, Field, Grid, List, Row, Select, Stack, Text } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type RoomDto, type SubjectDto, type UserSummary } from '../mocks/api'
 
 type Person = UserSummary & { teacher: boolean }
@@ -46,7 +46,7 @@ export default function ReferencePage() {
         <Card as="section">
           <Stack>
             <h2>Salles</h2>
-            <ul className="plain-list">{rooms.map((r) => <li key={r.id}>{r.name} <Text tone="muted" size="small">— {r.capacity} places</Text></li>)}</ul>
+            <List items={rooms} getKey={(r) => r.id} renderItem={(r) => <>{r.name} <Text tone="muted" size="small">— {r.capacity} places</Text></>} />
             <input placeholder="Nom" value={room.name} onChange={(e) => setRoom({ ...room, name: e.target.value })} aria-label="Nom de la salle" />
             <Field inline label="Capacité"><input type="number" min={1} value={room.capacity} onChange={(e) => setRoom({ ...room, capacity: Number(e.target.value) })} /></Field>
             <Button onClick={() => run(() => mockApi.createRoom(room.name, room.capacity), 'Salle ajoutée.')}>Ajouter</Button>
@@ -55,7 +55,7 @@ export default function ReferencePage() {
         <Card as="section">
           <Stack>
             <h2>Groupes</h2>
-            <ul className="plain-list">{groups.map((g) => <li key={g.id}>{g.name} <Text tone="muted" size="small">— effectif {g.size}, {g.enrolled} inscrits</Text></li>)}</ul>
+            <List items={groups} getKey={(g) => g.id} renderItem={(g) => <>{g.name} <Text tone="muted" size="small">— effectif {g.size}, {g.enrolled} inscrits</Text></>} />
             <input placeholder="Nom" value={group.name} onChange={(e) => setGroup({ ...group, name: e.target.value })} aria-label="Nom du groupe" />
             <Field inline label="Effectif"><input type="number" min={1} value={group.size} onChange={(e) => setGroup({ ...group, size: Number(e.target.value) })} /></Field>
             <Row>
@@ -67,7 +67,7 @@ export default function ReferencePage() {
         <Card as="section">
           <Stack>
             <h2>Matières</h2>
-            <ul className="plain-list">{subjects.map((s) => <li key={s.id}>{s.name} <Text tone="muted" size="small">— {s.groupName}, {s.plannedHours} h</Text></li>)}</ul>
+            <List items={subjects} getKey={(s) => s.id} renderItem={(s) => <>{s.name} <Text tone="muted" size="small">— {s.groupName}, {s.plannedHours} h</Text></>} />
             <input placeholder="Nom" value={subject.name} onChange={(e) => setSubject({ ...subject, name: e.target.value })} aria-label="Nom de la matière" />
             <Field inline label="Heures prévues"><input type="number" min={1} value={subject.plannedHours} onChange={(e) => setSubject({ ...subject, plannedHours: Number(e.target.value) })} /></Field>
             <Select value={subject.groupId} onChange={(groupId) => setSubject({ ...subject, groupId })} placeholder="— groupe —" options={groups.map((g) => ({ value: g.id, label: g.name }))} aria-label="Groupe" />

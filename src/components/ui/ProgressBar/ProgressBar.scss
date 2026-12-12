@@ -1,0 +1,14 @@
+@use '../../../styles/tokens' as *;
+
+.progress-bar {
+  font-size: 0.85rem;
+}
+
+.progress-bar__meter {
+  width: 100%;
+  accent-color: $success;
+
+  &--accent {
+    accent-color: $accent;
+  }
+}

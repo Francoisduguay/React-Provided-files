@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Page, PageHeader } from '../components/layout'
-import { Alert, Card, Loader, Row, Select, Stack, Text } from '../components/ui'
+import { Alert, Card, Loader, ProgressBar, Row, Select, Stack, Text } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type HoursDto } from '../mocks/api'
 
 export default function HoursPage() {
@@ -27,8 +27,8 @@ export default function HoursPage() {
         <Card key={h.subjectId}>
           <Stack gap="small">
             <Row justify="between"><strong>{h.subjectName}</strong><span>{h.scheduledHours} h planifiées / {h.plannedHours} h prévues</span></Row>
-            <label className="small">Réalisé : {h.doneHours} h <progress className="hours-bar" value={h.doneHours} max={h.plannedHours} /></label>
-            <label className="small">Planifié : <progress className="hours-bar hours-bar--planned" value={h.scheduledHours} max={h.plannedHours} /></label>
+            <ProgressBar label={`Réalisé : ${h.doneHours} h`} value={h.doneHours} max={h.plannedHours} />
+            <ProgressBar label="Planifié :" tone="accent" value={h.scheduledHours} max={h.plannedHours} />
             {h.scheduledHours < h.plannedHours && <Text tone="muted" size="small">Reste {h.plannedHours - h.scheduledHours} h à placer.</Text>}
           </Stack>
         </Card>

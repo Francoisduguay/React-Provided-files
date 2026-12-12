@@ -78,45 +78,6 @@ ul {
 
 // ---------- Éléments communs ----------
 
-.table-wrap {
-  overflow-x: auto;
-}
-
-.table {
-  width: 100%;
-  border-collapse: collapse;
-  background: $surface;
-
-  th,
-  td {
-    text-align: left;
-    padding: $space-3;
-    border-bottom: 1px solid $border;
-    vertical-align: middle;
-  }
-
-  th {
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    color: $text-muted;
-    font-weight: 600;
-  }
-
-  tr:last-child td {
-    border-bottom: none;
-  }
-
-  &--compact {
-    font-size: 0.85rem;
-
-    th,
-    td {
-      padding: $space-2;
-    }
-  }
-}
-
 // barre de progression native : la largeur vient des attributs value / max (pas de style inline)
 .pagination {
   display: flex;
@@ -126,10 +87,6 @@ ul {
   margin-top: $space-5;
   color: $text-muted;
   font-size: 0.9rem;
-}
-
-.small {
-  font-size: 0.85rem;
 }
 
 // ---------- Page : Connexion — comptes de démonstration du bouchon ----------
@@ -146,14 +103,6 @@ ul {
   .table {
     margin-bottom: $space-2;
   }
-}
-
-// ---------- Commun ----------
-
-.plain-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
 // ---------- Grille de la semaine (12 px par quart d'heure, 8 h → 20 h) ----------
@@ -531,15 +480,4 @@ $quarters: 48;
   padding-left: $space-3;
   color: $danger;
   font-size: 0.85rem;
-}
-
-// ---------- Page : Volumes horaires ----------
-
-.hours-bar {
-  width: 100%;
-  accent-color: $success;
-
-  &--planned {
-    accent-color: $accent;
-  }
 }
