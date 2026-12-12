@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { Alert, Loader, Text } from '../components/ui'
+import { Alert, Loader, Select, Text } from '../components/ui'
 import { mockApi, type ApiError, type GroupDto, type HoursDto } from '../mocks/api'
 
 export default function HoursPage() {
@@ -20,7 +20,7 @@ export default function HoursPage() {
     <div className="narrow-page stack">
       <div className="page-header">
         <h1>Volumes horaires</h1>
-        <select value={groupId} onChange={(e) => setGroupId(e.target.value)} aria-label="Groupe">{groups.map((g) => <option key={g.id} value={g.id}>{g.name}</option>)}</select>
+        <Select value={groupId} onChange={setGroupId} options={groups.map((g) => ({ value: g.id, label: g.name }))} aria-label="Groupe" />
       </div>
       {error && <Alert tone="error">{error}</Alert>}
       {!list ? <Loader /> : list.map((h) => (

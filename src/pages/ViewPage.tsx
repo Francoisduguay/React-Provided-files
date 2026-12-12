@@ -1,9 +1,15 @@
 import { useEffect, useState } from 'react'
-import { Alert } from '../components/ui'
+import { Alert, Select } from '../components/ui'
 import { isoWeekOf, mockApi, type ApiError, type CourseDto, type GroupDto, type RoomDto, type UserSummary } from '../mocks/api'
 import { WeekGrid, WeekNav } from './MyWeekPage'
 
 type Kind = 'groupId' | 'teacherId' | 'roomId'
+
+const KINDS = [
+  { value: 'groupId', label: 'Par groupe' },
+  { value: 'teacherId', label: 'Par enseignant' },
+  { value: 'roomId', label: 'Par salle' },
+]
 
 export default function ViewPage() {
   const [week, setWeek] = useState(isoWeekOf(new Date()))
@@ -25,7 +31,7 @@ export default function ViewPage() {
     if (target) mockApi.week(week, { [kind]: target }).then(setList).catch((e: ApiError) => setError(e.message))
   }, [week, kind, target])
 
-  const options = kind === 'groupId' ? groups.map((g) => [g.id, g.name]) : kind === 'roomId' ? rooms.map((r) => [r.id, r.name]) : teachers.map((t) => [t.id, t.displayName])
+  const options = kind === 'groupId' ? groups.map((g) => ({ value: g.id, label: g.name })) : kind === 'roomId' ? rooms.map((r) => ({ value: r.id, label: r.name })) : teachers.map((t) => ({ value: t.id, label: t.displayName }))
 
   function changeKind(k: Kind) {
     setKind(k)
@@ -40,12 +46,8 @@ export default function ViewPage() {
         <WeekNav week={week} setWeek={setWeek} />
       </div>
       <div className="row">
-        <select value={kind} onChange={(e) => changeKind(e.target.value as Kind)} aria-label="Vue">
-          <option value="groupId">Par groupe</option>
-          <option value="teacherId">Par enseignant</option>
-          <option value="roomId">Par salle</option>
-        </select>
-        <select value={target} onChange={(e) => setTarget(e.target.value)} aria-label="Sélection">{options.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
+        <Select value={kind} onChange={(v) => changeKind(v as Kind)} options={KINDS} aria-label="Vue" />
+        <Select value={target} onChange={setTarget} options={options} aria-label="Sélection" />
       </div>
       {error && <Alert tone="error">{error}</Alert>}
       <WeekGrid week={week} courses={list} label={(c) => kind === 'groupId' ? `${c.teacherName} · ${c.roomName}` : kind === 'roomId' ? `${c.groupName} · ${c.teacherName}` : `${c.groupName} · ${c.roomName}`} />
