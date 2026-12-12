@@ -1,0 +1,5 @@
+services:
+  front-timetable:
+    build: .
+    ports:
+      - "5152:80"
