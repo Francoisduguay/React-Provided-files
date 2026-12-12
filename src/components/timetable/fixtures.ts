@@ -1,5 +1,5 @@
 // Données d'exemple pour les stories des composants métier (dates fixes : semaine 2026-W50).
-import type { CourseDto, HoursDto } from '../../mocks/api'
+import type { CourseDto, HoursDto } from '../../api/timetable'
 
 const course = (id: string, subjectName: string, day: number, start: string, end: string, past = false): CourseDto => ({
   id,

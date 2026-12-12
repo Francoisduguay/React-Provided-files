@@ -1,4 +1,4 @@
-import type { CourseDto } from '../../../mocks/api'
+import type { CourseDto } from '../../../api/timetable'
 import { mondayOf } from '../../../utils/dates'
 import { CourseSlot } from './CourseSlot'
 import { FIRST_HOUR, LAST_HOUR } from './grid'

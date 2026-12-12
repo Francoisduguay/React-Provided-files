@@ -1,4 +1,4 @@
-import type { ConflictDto } from '../../../mocks/api'
+import type { ConflictDto } from '../../../api/timetable'
 import './ConflictList.scss'
 
 export interface ConflictListProps {

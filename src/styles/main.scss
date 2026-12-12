@@ -86,19 +86,3 @@ ul {
   color: $text-muted;
   font-size: 0.9rem;
 }
-
-// ---------- Page : Connexion — comptes de démonstration du bouchon ----------
-
-.login__demo {
-  border-top: 1px solid $border;
-  padding-top: $space-4;
-
-  h2 {
-    font-size: 0.95rem;
-    margin-bottom: $space-2;
-  }
-
-  .table {
-    margin-bottom: $space-2;
-  }
-}

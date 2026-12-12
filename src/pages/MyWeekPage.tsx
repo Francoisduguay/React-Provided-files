@@ -1,34 +1,28 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { timetableApi, TEACHER } from '../api/timetable'
 import { Page, PageHeader } from '../components/layout'
 import { WeekGrid, WeekNav } from '../components/timetable'
-import { Alert, Loader, Text } from '../components/ui'
-import { mockApi, type ApiError, type CourseDto } from '../mocks/api'
+import { ErrorAlert, Loader, Text } from '../components/ui'
+import { useAsync } from '../hooks/useAsync'
 import { isoWeekOf } from '../utils/dates'
 
 export default function MyWeekPage() {
   const [week, setWeek] = useState(isoWeekOf(new Date()))
-  const [list, setList] = useState<CourseDto[] | null>(null)
-  const [teacher, setTeacher] = useState(false)
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    mockApi.myRoles().then((r) => setTeacher(r.includes('TEACHER'))).catch(() => setTeacher(false))
-  }, [])
-
-  useEffect(() => {
-    mockApi.myWeek(week).then(setList).catch((e: ApiError) => setError(e.message))
-  }, [week])
+  const roles = useAsync(() => timetableApi.myRoles(), [])
+  const courses = useAsync(() => timetableApi.myWeek(week), [week])
+  const teacher = roles.data?.includes(TEACHER) ?? false
 
   return (
     <Page>
       <PageHeader title="Ma semaine">
         <WeekNav week={week} onChange={setWeek} />
       </PageHeader>
-      {error && <Alert tone="error">{error}</Alert>}
-      {!list ? <Loader /> : (
+      <ErrorAlert error={courses.error} onRetry={courses.reload} />
+      {courses.loading && !courses.data && <Loader />}
+      {courses.data && (
         <>
-          {list.length === 0 && <Text as="p" tone="muted">Aucun cours cette semaine.</Text>}
-          <WeekGrid week={week} courses={list} label={(c) => (teacher ? `${c.groupName} · ${c.roomName}` : `${c.teacherName} · ${c.roomName}`)} />
+          {courses.data.length === 0 && <Text as="p" tone="muted">Aucun cours cette semaine.</Text>}
+          <WeekGrid week={week} courses={courses.data} label={(c) => (teacher ? `${c.groupName} · ${c.roomName}` : `${c.teacherName} · ${c.roomName}`)} />
         </>
       )}
     </Page>

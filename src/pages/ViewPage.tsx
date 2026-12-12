@@ -1,8 +1,10 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
+import { timetableApi, type WeekFilter } from '../api/timetable'
+import { useUser } from '../auth/AuthContext'
 import { Page, PageHeader } from '../components/layout'
 import { WeekGrid, WeekNav } from '../components/timetable'
-import { Alert, Row, Select } from '../components/ui'
-import { mockApi, type ApiError, type CourseDto, type GroupDto, type RoomDto, type UserSummary } from '../mocks/api'
+import { ErrorAlert, Row, Select } from '../components/ui'
+import { useAsync } from '../hooks/useAsync'
 import { isoWeekOf } from '../utils/dates'
 
 type Kind = 'groupId' | 'teacherId' | 'roomId'
@@ -14,31 +16,23 @@ const KINDS = [
 ]
 
 export default function ViewPage() {
+  const isAdmin = useUser().role === 'ADMIN'
   const [week, setWeek] = useState(isoWeekOf(new Date()))
   const [kind, setKind] = useState<Kind>('groupId')
   const [target, setTarget] = useState('')
-  const [groups, setGroups] = useState<GroupDto[]>([])
-  const [rooms, setRooms] = useState<RoomDto[]>([])
-  const [teachers, setTeachers] = useState<UserSummary[]>([])
-  const [list, setList] = useState<CourseDto[]>([])
-  const [error, setError] = useState<string | null>(null)
-
-  useEffect(() => {
-    mockApi.listGroups().then((g) => { setGroups(g); setTarget((t) => t || g[0]?.id || '') }).catch(() => setGroups([]))
-    mockApi.listRooms().then(setRooms).catch(() => setRooms([]))
-    mockApi.people().then((p) => setTeachers(p.filter((x) => x.teacher))).catch(() => setTeachers([]))
-  }, [])
-
-  useEffect(() => {
-    if (target) mockApi.week(week, { [kind]: target }).then(setList).catch((e: ApiError) => setError(e.message))
-  }, [week, kind, target])
+  const refs = useAsync(() => Promise.all([timetableApi.groups(), timetableApi.rooms(), timetableApi.listPeople(isAdmin)]), [isAdmin])
+  const [groups = [], rooms = [], people = []] = refs.data ?? []
+  // Sans les rôles (non-ADMIN), on ne sait pas qui enseigne : tout le monde est proposé.
+  const teachers = people.filter((p) => p.teacher !== false)
 
   const options = kind === 'groupId' ? groups.map((g) => ({ value: g.id, label: g.name })) : kind === 'roomId' ? rooms.map((r) => ({ value: r.id, label: r.name })) : teachers.map((t) => ({ value: t.id, label: t.displayName }))
+  // Par défaut, le premier élément de la liste est sélectionné.
+  const selected = target || options[0]?.value || ''
+  const courses = useAsync(() => (selected ? timetableApi.week(week, { [kind]: selected } as WeekFilter) : null), [week, kind, selected])
 
   function changeKind(k: Kind) {
     setKind(k)
-    const first = k === 'groupId' ? groups[0]?.id : k === 'roomId' ? rooms[0]?.id : teachers[0]?.id
-    setTarget(first ?? '')
+    setTarget('')
   }
 
   return (
@@ -48,10 +42,10 @@ export default function ViewPage() {
       </PageHeader>
       <Row>
         <Select value={kind} onChange={(v) => changeKind(v as Kind)} options={KINDS} aria-label="Vue" />
-        <Select value={target} onChange={setTarget} options={options} aria-label="Sélection" />
+        <Select value={selected} onChange={setTarget} options={options} aria-label="Sélection" />
       </Row>
-      {error && <Alert tone="error">{error}</Alert>}
-      <WeekGrid week={week} courses={list} label={(c) => kind === 'groupId' ? `${c.teacherName} · ${c.roomName}` : kind === 'roomId' ? `${c.groupName} · ${c.teacherName}` : `${c.groupName} · ${c.roomName}`} />
+      <ErrorAlert error={refs.error ?? courses.error} onRetry={refs.error ? refs.reload : courses.reload} />
+      <WeekGrid week={week} courses={courses.data ?? []} label={(c) => kind === 'groupId' ? `${c.teacherName} · ${c.roomName}` : kind === 'roomId' ? `${c.groupName} · ${c.teacherName}` : `${c.groupName} · ${c.roomName}`} />
     </Page>
   )
 }

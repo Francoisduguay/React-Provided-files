@@ -1,4 +1,4 @@
-import type { HoursDto } from '../../../mocks/api'
+import type { HoursDto } from '../../../api/timetable'
 import { Card } from '../../ui/Card/Card'
 import { ProgressBar } from '../../ui/ProgressBar/ProgressBar'
 import { Row } from '../../ui/Row/Row'

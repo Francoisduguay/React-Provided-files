@@ -31,3 +31,10 @@
     color: $warning;
   }
 }
+
+.alert--with-action {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: $space-3;
+}
